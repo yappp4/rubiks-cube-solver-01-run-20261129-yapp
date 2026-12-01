@@ -668,7 +668,7 @@ function solveCube(start: Cubie, opts: SearchOpts): number[] | null {
 
 /** Primary draw plus the V17 second draw on the inverse cube (improvement-only). */
 function solveOne(cube: Cubie): number[] {
-  const primary = solveCube(cube, { maxL1: 13, nodeCap: 60_000_000, endpoints: 100_000, acceptShorterThan: 23 });
+  const primary = solveCube(cube, { maxL1: 12, nodeCap: 60_000_000, endpoints: 60_000, acceptShorterThan: 23 });
   let best = primary;
   if (best !== null) {
     const inverse = solveCube(cube.inverted(), {
@@ -684,7 +684,7 @@ function solveOne(cube: Cubie): number[] {
   }
   if (best === null) {
     // Safety net: anything up to 25 moves still beats an unanswered cube.
-    best = solveCube(cube, { maxL1: 13, nodeCap: 20_000_000, endpoints: 100_000, acceptShorterThan: 26 });
+    best = solveCube(cube, { maxL1: 12, nodeCap: 20_000_000, endpoints: 60_000, acceptShorterThan: 26 });
   }
   return best ?? [];
 }
